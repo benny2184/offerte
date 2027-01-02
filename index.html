@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offerte di lavoro · Torino</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5a94'/%3E%3Cpath d='M9 13h14v9a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2zM13 13v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f3f5f8; --panel: #fff; --side: #fbfcfd; --text: #18212d; --muted: #667284; --line: #e3e7ed; --line-soft: #eef1f5;
+    --accent: #1f5a94; --accent-soft: #e6eef7; --on-accent: #fff;
+    --good: #1a7a4c; --good-bg: #e2f4ea; --mid: #946200; --mid-bg: #fcf0d2;
+    --bad: #8791a0; --bad-bg: #edf0f4; --new: #b3261e; --new-bg: #fdeceb; --row-new: #fffaeb; --hover: #f3f6fa;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161c; --panel: #1a2029; --side: #161b23; --text: #e6eaf0; --muted: #98a3b3; --line: #2a323e; --line-soft: #222a35;
+      --accent: #7db4ea; --accent-soft: #1d2b3b; --on-accent: #0f151c;
+      --good: #62cf95; --good-bg: #163527; --mid: #e8b84a; --mid-bg: #3a2f12;
+      --bad: #8591a1; --bad-bg: #272e38; --new: #ff8a80; --new-bg: #45201d; --row-new: #282414; --hover: #212934;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3);
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body { margin: 0; font: 14px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+  button, select, input, textarea { font: inherit; color: inherit; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .app { display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 100%; }
+
+  /* ---- colonna delle aziende ---- */
+  .side { background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 18px 18px 14px; }
+  .brand .logo { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; flex: none; }
+  .brand b { display: block; font-size: 15px; line-height: 1.2; }
+  .brand span { color: var(--muted); font-size: 12px; }
+  .nav { flex: 1; overflow-y: auto; padding: 4px 10px 10px; }
+  .nav .group { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 14px 10px 6px; }
+  .nav a { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 8px; color: var(--text); text-decoration: none; margin-bottom: 1px; }
+  .nav a:hover { background: var(--hover); }
+  .nav a.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .nav a.zero:not(.on) { color: var(--muted); }
+  .nav .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav .n { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 18px; text-align: right; }
+  .nav a.on .n { color: inherit; }
+  .pill { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 99px; white-space: nowrap; }
+  .pill.new { background: var(--new-bg); color: var(--new); }
+  .pill.good { background: var(--good-bg); color: var(--good); }
+  .sidefoot { border-top: 1px solid var(--line); padding: 12px 18px 14px; font-size: 12px; color: var(--muted); }
+  .sidefoot .st.run { color: var(--accent); font-weight: 600; }
+  .linkbtn { border: 0; background: none; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 12px; margin-top: 6px; }
+  .linkbtn:hover { color: var(--text); }
+
+  /* ---- contenuto ---- */
+  main { min-width: 0; padding: 22px 28px 48px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; margin-bottom: 16px; }
+  h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .spacer { flex: 1; }
+  button { cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 8px 14px; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; box-shadow: var(--shadow); }
+  button.primary:hover:not(:disabled) { filter: brightness(1.08); }
+  button:disabled { opacity: .65; cursor: progress; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .stat { text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; box-shadow: var(--shadow); transition: border-color .12s, transform .12s; }
+  .stat:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .stat.on { border-color: var(--accent); background: var(--accent-soft); }
+  .stat b { display: block; font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  .stat.good b { color: var(--good); } .stat.mid b { color: var(--mid); } .stat.new b { color: var(--new); }
+
+  .banner { margin-bottom: 14px; padding: 11px 14px; border-radius: 10px; background: var(--mid-bg); border: 1px solid var(--line); }
+  .banner.err { background: var(--new-bg); }
+
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .filters input[type=search], .filters select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  .filters input[type=search] { width: 260px; }
+  .filters .reset { border: 0; background: none; color: var(--accent); padding: 8px 6px; }
+
+  .tablebox { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; box-shadow: var(--shadow); }
+  table { width: 100%; border-collapse: collapse; min-width: 940px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; cursor: pointer; user-select: none; background: var(--side); }
+  th.nosort { cursor: default; }
+  th.sorted { color: var(--text); }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: var(--hover); }
+  tbody tr.isnew { background: var(--row-new); }
+  tbody tr.ended { opacity: .55; }
+  tbody tr.ended .title { text-decoration: line-through; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .title { font-weight: 600; }
+  .meta { color: var(--muted); font-size: 12px; }
+  .chip { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); margin-right: 6px; white-space: nowrap; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+  .b-new { background: var(--new-bg); color: var(--new); }
+  .b-active { background: var(--good-bg); color: var(--good); }
+  .b-ended { background: var(--bad-bg); color: var(--bad); }
+  .b-date { background: var(--mid-bg); color: var(--mid); margin-top: 3px; }
+  .fit { min-width: 150px; }
+  .fit .top { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; white-space: nowrap; }
+  .bar { height: 6px; background: var(--bad-bg); border-radius: 3px; margin-top: 5px; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 3px; }
+  .v-good { color: var(--good); } .v-good i { background: var(--good); }
+  .v-mid { color: var(--mid); } .v-mid i { background: var(--mid); }
+  .v-bad { color: var(--bad); } .v-bad i { background: var(--bad); }
+  .note { color: var(--muted); font-size: 12.5px; max-width: 340px; }
+  .applied { white-space: nowrap; }
+  .applied input { width: 16px; height: 16px; vertical-align: -3px; cursor: pointer; accent-color: var(--accent); }
+  .site { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+  .site:hover { border-color: var(--accent); }
+  .site b { color: var(--accent); }
+  .empty { padding: 44px; text-align: center; color: var(--muted); }
+
+  /* ---- scheda dell'offerta ---- */
+  .overlay { position: fixed; inset: 0; background: rgba(10, 16, 24, .45); display: none; z-index: 10; }
+  .overlay.open { display: block; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(740px, 100%); background: var(--panel); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .18s; overflow-y: auto; padding: 24px 28px 40px; z-index: 11; }
+  .drawer.open { transform: none; box-shadow: -12px 0 32px rgba(10, 16, 24, .16); }
+  .drawer h2 { font-size: 21px; margin: 10px 40px 4px 0; letter-spacing: -.01em; }
+  .close { position: absolute; top: 16px; right: 18px; padding: 4px 10px; }
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 5px 18px; margin: 16px 0; }
+  .facts dt { color: var(--muted); } .facts dd { margin: 0; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+  .card h3 { margin: 0 0 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .bigfit { display: flex; align-items: baseline; gap: 12px; }
+  .bigfit b { font-size: 32px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 12px; }
+  .cols ul { margin: 4px 0 0; padding-left: 18px; }
+  .cols li { margin-bottom: 4px; }
+  textarea, .field { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+  textarea { min-height: 84px; resize: vertical; }
+  .row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .row input[type=date] { padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+  .row input[type=checkbox] { accent-color: var(--accent); }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+  .links a { text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; font-weight: 600; }
+  .links a.go { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .desc { line-height: 1.6; }
+  .desc h2, .desc h3, .desc h4 { font-size: 15px; margin: 18px 0 6px; }
+  .desc ul { padding-left: 20px; }
+
+  .topbar, .navoverlay { display: none; }
+  @media (max-width: 900px) {
+    .app { grid-template-columns: minmax(0, 1fr); }
+    /* su schermo stretto le aziende stanno in un menu laterale che si apre con il pulsante in alto */
+    .topbar { display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 8; background: var(--side); border-bottom: 1px solid var(--line); padding: 8px 10px; }
+    .topbar button { border: 0; background: none; width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; cursor: pointer; flex: none; }
+    .topbar button:active { background: var(--hover); }
+    .topbar b { font-size: 15px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .topbar .st { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+    .side { position: fixed; top: 0; left: 0; bottom: 0; height: auto; width: min(300px, 84vw); z-index: 12; transform: translateX(-102%); transition: transform .18s; box-shadow: 0 0 30px rgba(0, 0, 0, .25); }
+    .side.open { transform: none; }
+    .navoverlay.open { display: block; position: fixed; inset: 0; background: rgba(10, 16, 24, .45); z-index: 11; }
+    .nav a { padding-top: 11px; padding-bottom: 11px; }
+    main { padding: 14px 14px 40px; }
+    header h1 { display: none; }
+    .cols { grid-template-columns: 1fr; }
+  }
+  /* telefono: ogni offerta è una scheda, niente tabella da scorrere di lato */
+  @media (max-width: 640px) {
+    main { padding: 12px 10px 40px; }
+    header { margin-bottom: 10px; }
+    header .primary { width: 100%; }
+    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .stats > * { padding: 8px 10px; min-width: 0; }
+    tbody .meta, tbody .title { white-space: normal; overflow-wrap: anywhere; }
+    .filters input[type=search] { width: 100%; }
+    .filters select { flex: 1 1 46%; min-width: 0; }
+    .tablebox { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table { display: block; min-width: 0; width: 100%; }
+    tbody, tr, td { display: block; width: auto; }
+    thead { display: none; }
+    tbody tr { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 12px 14px; margin-bottom: 8px; }
+    tbody tr.isnew { background: var(--row-new); }
+    tbody td { padding: 0 !important; border: 0 !important; max-width: none; }
+    tbody td + td { margin-top: 6px; }
+    tbody td:nth-child(3) { font-size: 12px; color: var(--muted); }
+    .fit { min-width: 0; }
+    .note { max-width: none; }
+    .drawer { padding-bottom: 40px; }
+    input, select, textarea { font-size: 16px; }
+  }
+  .lock { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: grid; place-items: center; padding: 20px; }
+  .lockbox { width: min(360px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px; box-shadow: var(--shadow); }
+  .lockbox h2 { margin: 0 0 4px; }
+  .lockbox .logo { width: 44px; height: 44px; border-radius: 11px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
+  dialog { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--text); padding: 24px; width: min(520px, 92vw); }
+  dialog::backdrop { background: rgba(10, 16, 24, .45); }
+  dialog label { display: block; margin-top: 10px; }
+  dialog .field, .lockbox .field { width: 100%; margin-top: 4px; }
+  .offline { background: var(--mid-bg); color: var(--mid); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button id="menubtn" aria-label="Apri il menu delle aziende"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <b id="toptitle">Offerte di lavoro</b>
+  <span class="st" id="topstate"></span>
+</div>
+<div class="navoverlay" id="navoverlay"></div>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand">
+      <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M4 13h16"/></svg></div>
+      <div><b>Offerte di lavoro</b><span>Torino · confronto con il CV</span></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidefoot">
+      <div class="st" id="syncstate">Caricamento…</div>
+      <div id="sitebox" style="margin-bottom:6px"></div>
+      <button class="linkbtn" id="quitbtn" title="Ferma l'app. Si chiude comunque da sola qualche minuto dopo aver chiuso questa pagina.">Chiudi l'app</button>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1 id="h1">Offerte · Torino</h1>
+        <div class="sub" id="syncinfo">Caricamento…</div>
+      </div>
+      <div class="spacer"></div>
+      <button class="primary" id="syncbtn">Aggiorna offerte</button>
+    </header>
+    <div id="offline"></div>
+    <div id="banner"></div>
+    <div class="stats" id="stats"></div>
+    <div class="filters" id="filters">
+      <input type="search" id="q" placeholder="Cerca titolo, azienda, area, note…">
+      <select id="fcompany" aria-label="Azienda"></select>
+      <select id="fstate" aria-label="Stato">
+        <option value="open">Aperte</option>
+        <option value="new">Solo nuove</option>
+        <option value="ended">Finite</option>
+        <option value="all">Aperte e finite</option>
+      </select>
+      <select id="ffit" aria-label="Convenienza">
+        <option value="0">Qualsiasi convenienza</option>
+        <option value="60">Conviene (≥ 60%)</option>
+        <option value="40">Almeno da valutare (≥ 40%)</option>
+      </select>
+      <select id="fapp" aria-label="Candidatura">
+        <option value="all">Candidate e non</option>
+        <option value="yes">Già candidato</option>
+        <option value="no">Non ancora candidato</option>
+      </select>
+      <button class="reset" id="resetbtn" hidden>Azzera filtri</button>
+      <span class="sub" id="count"></span>
+    </div>
+    <div id="sites" hidden></div>
+    <div id="tablewrap">
+      <div class="tablebox">
+        <table>
+          <thead><tr>
+            <th data-k="state">Stato</th>
+            <th data-k="title">Offerta</th>
+            <th data-k="date">Data</th>
+            <th data-k="score">Conviene candidarsi?</th>
+            <th class="nosort">Note sulla valutazione</th>
+            <th data-k="applied">Candidato</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="empty" id="empty" hidden>Nessuna offerta con questi filtri.</div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="lock" id="lock" hidden>
+  <form class="lockbox" id="lockform">
+    <div class="logo" style="margin-bottom:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <h2>Offerte di lavoro</h2>
+    <p class="meta">Scrivi il tuo codice per entrare.</p>
+    <input class="field" id="lockcode" type="password" autocomplete="current-password" placeholder="Codice" required>
+    <label class="meta" style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" id="lockremember" checked> Ricorda su questo dispositivo</label>
+    <button class="primary" id="lockbtn" style="width:100%">Entra</button>
+    <p class="meta" id="lockmsg" style="color:var(--new);min-height:1.4em"></p>
+  </form>
+</div>
+<dialog id="sitedlg">
+  <form id="siteform">
+    <h2 style="margin-top:0">Sito e telefono</h2>
+    <p class="meta">Per vedere le offerte fuori casa (dal sito e dall'app Android) scegli un codice che conosci solo tu. Serve anche un token GitHub che valga per il repository <b>offerte-lavoro</b> (Contents: sola lettura, Actions: lettura e scrittura): viene cifrato con il codice e non resta scritto in chiaro da nessuna parte.</p>
+    <label class="meta">Token GitHub<input class="field" id="sitetoken" type="password" autocomplete="off" required></label>
+    <label class="meta">Codice (almeno 10 caratteri)<input class="field" id="sitecode" type="password" autocomplete="new-password" minlength="10" required></label>
+    <label class="meta">Ripeti il codice<input class="field" id="sitecode2" type="password" autocomplete="new-password" minlength="10" required></label>
+    <label class="meta" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="siteshow" style="width:auto"> Mostra il codice mentre lo scrivo</label>
+    <p id="sitemsg" role="alert" style="min-height:1.4em;margin:10px 0"></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="linkbtn" id="siteclose">Chiudi</button><button class="primary" id="sitesave">Salva e pubblica</button></div>
+  </form>
+</dialog>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="detail" aria-hidden="true"></aside>
+
+<script>
+// Una pagina sola per tutte le aziende: "Tutte le aziende" le raccoglie, poi una scheda per ciascuna (Intesa compresa).
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtDate = (iso) => iso ? new Date(iso.length === 10 ? iso + 'T12:00:00' : iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+const fmtDateTime = (iso) => iso ? new Date(iso).toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
+const vclass = (s) => s >= 60 ? 'v-good' : s >= 40 ? 'v-mid' : 'v-bad';
+const WEEK = 7 * 864e5;
+const ALL = 'tutte', SITES = 'siti';
+
+let state = { jobs: [], lastSync: {}, companies: [], links: [] };
+let status = null;
+let tab = location.hash.slice(1) || ALL;
+let sort = { k: 'default', dir: 1 };
+let openId = null;
+let busy = false;
+
+const company = () => state.companies.find((c) => c.key === tab);
+const tabJobs = () => tab === ALL ? state.jobs : state.jobs.filter((j) => j.source === tab);
+const isOpen = (j) => j.status !== 'ended';
+
+// ---------- la stessa pagina, fuori dal PC (sito con codice e app Android) ----------
+// Aperta dal sito pubblico la pagina non parla con il server del PC: legge i dati dal repository GitHub privato
+// (aggiornato da solo ogni 3 ore e a ogni modifica fatta sul PC) e manda lì candidature e note, che GitHub applica.
+// Per entrare serve il codice scelto dall'utente: apre il token cifrato pubblicato accanto alla pagina (chiave.json).
+// Il token aperto resta in questo browser, così il codice si scrive una volta per dispositivo.
+const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
+const SHELL = !LOCAL || new URLSearchParams(location.search).has('sito'); // ?sito sul PC: per provare la pagina come la vede il sito
+const CLOUD = { repo: 'benny2184/offerte-lavoro', workflow: 'aggiorna.yml' };
+let offline = false;
+let pending = []; // modifiche fatte qui che su GitHub non risultano ancora applicate
+try { pending = JSON.parse(localStorage.getItem('pending') || '[]'); } catch {}
+const savePending = () => localStorage.setItem('pending', JSON.stringify(pending));
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const token = () => localStorage.getItem('token') || sessionStorage.getItem('token');
+
+async function unlock(code, remember) {
+  const kr = await fetch('chiave.json', { cache: 'no-store' });
+  if (kr.status === 404) throw new Error('Il codice non è ancora stato impostato: va fatto dal PC, con «Attiva sito e telefono».');
+  const k = await kr.json();
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code.trim()), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(k.salt), iterations: k.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  let plain;
+  try { plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(k.iv) }, key, b64(k.data)); } catch { throw new Error('Codice non valido.'); }
+  (remember ? localStorage : sessionStorage).setItem('token', new TextDecoder().decode(plain));
+}
+
+function lockScreen(message) {
+  localStorage.removeItem('token'); sessionStorage.removeItem('token');
+  $('#lock').hidden = false;
+  $('#lockmsg').textContent = message || '';
+  $('#lockcode').focus();
+}
+function forget() { caches.delete('dati').catch(() => {}); localStorage.removeItem('etag'); lockScreen(''); }
+
+async function gh(path, opts = {}) {
+  const res = await fetch(`https://api.github.com/repos/${CLOUD.repo}/${path}`, { ...opts, headers: { Authorization: `Bearer ${token()}`, 'X-GitHub-Api-Version': '2022-11-28', ...(opts.headers || {}) } });
+  if (res.status === 401 || res.status === 403 || res.status === 404) { const e = new Error('Accesso non più valido: va reimpostato il codice sul PC.'); e.auth = true; throw e; }
+  return res;
+}
+const dispatch = async (inputs) => { const r = await gh(`actions/workflows/${CLOUD.workflow}/dispatches`, { method: 'POST', headers: { Accept: 'application/vnd.github+json' }, body: JSON.stringify({ ref: 'main', inputs }) }); if (r.status !== 204) throw new Error(`GitHub ha risposto ${r.status}`); };
+const patchList = () => pending.map(({ pid, source, id, body }) => ({ pid, source, id, body }));
+
+// Dati: l'ultima fotografia pubblicata; senza rete, l'ultima copia tenuta in questo browser
+let dataTag = null;
+async function fetchData() {
+  const store = await caches.open('dati');
+  let fresh = false;
+  try {
+    const res = await gh('contents/all.json?ref=app', { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+    if (!res.ok) throw new TypeError('rete');
+    const text = await res.text();
+    const tag = res.headers.get('etag') || String(text.length);
+    fresh = tag !== dataTag;
+    dataTag = tag;
+    await store.put('all.json', new Response(text));
+    offline = false;
+  } catch (e) {
+    if (e.auth) throw e;
+    offline = true;
+  }
+  const saved = await store.match('all.json');
+  if (!saved) throw new Error('Senza Internet e senza una copia dei dati: riprova quando torna la rete.');
+  const data = await saved.json();
+  const done = new Set(data.patches || []);
+  const n = pending.length;
+  pending = pending.filter((p) => !done.has(p.pid));
+  if (pending.length !== n) savePending();
+  return { data, fresh };
+}
+
+// Le modifiche partono qualche secondo dopo l'ultima (le note scritte a pezzi fanno un invio solo) e si
+// rimandano se dopo 10 minuti non risultano arrivate
+let sendTimer = null;
+async function sendPending() {
+  clearTimeout(sendTimer);
+  const now = Date.now();
+  if (!pending.some((p) => !p.sentAt || now - p.sentAt > 10 * 60e3)) return;
+  try {
+    await dispatch({ modifiche: JSON.stringify(patchList()), solo_modifiche: 'true' });
+    for (const p of pending) p.sentAt = now;
+    savePending();
+    fastUntil = now + 8 * 60e3;
+  } catch { /* senza rete: restano in attesa */ }
+}
+function queuePatch(source, id, body) {
+  const last = pending[pending.length - 1];
+  if (last && !last.sentAt && last.id === id && last.source === source) Object.assign(last.body, body);
+  else pending.push({ pid: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10), source, id, body });
+  savePending();
+  clearTimeout(sendTimer);
+  sendTimer = setTimeout(sendPending, 8000);
+  shellInfo();
+}
+
+// Ogni 2 minuti (ogni 20 secondi dopo una richiesta, per 8 minuti) si guarda se ci sono dati nuovi
+let fastUntil = 0;
+let lastPoll = 0;
+async function poll() {
+  if (!token() || busy || document.hidden) return;
+  if (Date.now() - lastPoll < (Date.now() < fastUntil ? 20e3 : 120e3)) return;
+  lastPoll = Date.now();
+  await sendPending();
+  try { const r = await fetchData(); if (r.fresh && !openId) showData(r.data); else { if (r.fresh) dataTag = null; /* scheda aperta: i dati nuovi si mostrano al prossimo giro */ shellInfo(); paintReq(); } } catch (e) { if (e.auth) lockScreen(e.message); }
+}
+
+function showData(data) {
+  state = data;
+  for (const q of pending) { const j = state.jobs.find((x) => x.id === q.id); if (j) applyPatch(j, q.body); }
+  render();
+  shellInfo();
+  paintReq();
+}
+
+// Aggiornamento chiesto da qui con "Aggiorna offerte": finché GitHub lavora lo si dice, quando arrivano i dati
+// di un controllo finito dopo la richiesta si scrive che è finito e quali novità ha portato.
+let syncReq = null;
+try { syncReq = JSON.parse(localStorage.getItem('syncReq') || 'null'); } catch {}
+const saveReq = () => syncReq ? localStorage.setItem('syncReq', JSON.stringify(syncReq)) : localStorage.removeItem('syncReq');
+const fmtTime = (ms) => new Date(ms).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+function paintReq() {
+  if (!syncReq) return;
+  const box = (html, cls = '') => { $('#banner').innerHTML = `<div class="banner${cls}">${html}</div>`; };
+  const ls = state.lastSync || {};
+  // finito = è arrivato un controllo più recente di quello che si vedeva alla richiesta (non si usa l'orologio di
+  // questo dispositivo, che può essere avanti o indietro rispetto a quello di GitHub)
+  const newer = (k) => ls[k] && (syncReq.last ? ls[k] > (syncReq.last[k] || '') : new Date(ls[k]).getTime() > syncReq.at);
+  const done = ['intesa', 'altre'].filter(newer).map((k) => ls[k]).sort().pop();
+  if (!done) {
+    if (Date.now() - syncReq.at > 40 * 60e3) {
+      box(`L'aggiornamento chiesto alle ${fmtTime(syncReq.at)} non risulta finito: i dati sono ancora quelli di prima. Riprova con «Aggiorna offerte».`, ' err');
+      syncReq = null; saveReq();
+    } else box(`⟳ Aggiornamento in corso (chiesto alle ${fmtTime(syncReq.at)}). Lettura dei portali e valutazione delle offerte nuove richiedono alcuni minuti: qui comparirà l'esito.`);
+    return;
+  }
+  const was = syncReq.jobs, name = (j) => `${esc(j.title)} (${esc(j.sourceName)})`;
+  const lists = { nuove: [], riaperte: [], finite: [], valutate: [] };
+  for (const j of state.jobs) {
+    const w = was[j.source + '|' + j.id];
+    if (!w) { if (isOpen(j)) lists.nuove.push(name(j)); continue; }
+    if (w[0] === 'e' && isOpen(j)) lists.riaperte.push(name(j));
+    if (w[0] === 'o' && !isOpen(j)) lists.finite.push(name(j));
+    if (w[1] === 'p' && !j.fit.pending) lists.valutate.push(`${name(j)} ${j.fit.score}%`);
+  }
+  const parts = Object.entries(lists).filter(([, l]) => l.length).map(([k, l]) => `<b>${l.length} ${k}</b>: ${l.join(', ')}`);
+  const late = [['Intesa Sanpaolo', 'intesa'], ['le altre aziende', 'altre']].filter(([, k]) => !newer(k)).map(([n]) => n);
+  box(`<b>✓ Aggiornamento finito alle ${fmtTime(new Date(done).getTime())}.</b> `
+    + (parts.length ? parts.join(' · ') : `Nessuna novità: ${state.jobs.filter(isOpen).length} offerte aperte tra tutte le aziende, come prima.`)
+    + (late.length ? `<div style="margin-top:4px">Non aggiornate in questo giro: ${late.join(' e ')} (restano i dati del controllo precedente).</div>` : ''));
+  syncReq = null; saveReq();
+}
+
+function applyPatch(j, body) {
+  if ('applied' in body) { j.applied = body.applied; j.appliedDate = body.applied ? (j.appliedDate || new Date().toLocaleDateString('sv-SE')) : null; }
+  if ('appliedDate' in body && j.applied) j.appliedDate = body.appliedDate;
+  if ('notes' in body) j.notes = body.notes;
+  if ('appStatus' in body) j.appStatus = body.appStatus;
+  if (body.seen) j.isNew = false;
+}
+
+function shellInfo() {
+  const at = state.generatedAt ? fmtDateTime(state.generatedAt) : '—';
+  const n = pending.length;
+  const wait = n ? `${n} ${n === 1 ? 'modifica fatta qui è' : 'modifiche fatte qui sono'} in viaggio verso il PC.` : '';
+  $('#offline').innerHTML = offline
+    ? `<div class="offline"><b>Senza Internet.</b> Vedi i dati del ${at}.${n ? ' Le modifiche fatte qui partono appena torna la rete.' : ''}</div>`
+    : (wait ? `<div class="offline">${wait}</div>` : '');
+  $('#syncstate').textContent = `${offline ? 'Senza Internet · ' : '✓ '}Dati del ${at}`;
+}
+
+async function api(path, opts) {
+  const res = await fetch(path, opts);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || `Errore ${res.status}`);
+  return body;
+}
+
+// ---------- aggiornamento: uno solo per tutte le aziende ----------
+function syncLabel(s) {
+  if (!s || !s.syncing) return 'Aggiornamento…';
+  if (s.valuta && s.valuta.running && !s.intesa.syncing && !s.altre.syncing) return s.valuta.total ? `Valutazione offerte nuove… ${s.valuta.done}/${s.valuta.total}` : 'Aggiornamento…';
+  const p = s.altre.progress;
+  const total = p ? p.total + 1 : s.companies || 1;
+  const done = (s.altre.syncing ? (p ? p.done : 0) : total - 1) + (s.intesa.syncing ? 0 : 1);
+  return `Aggiornamento… ${done}/${total} aziende`;
+}
+
+function syncBanner(all) {
+  const a = all.intesa.summary || {}, b = all.altre.summary || {};
+  const both = (k) => [...(a[k] || []).map((t) => `${t} (Intesa Sanpaolo)`), ...(b[k] || [])];
+  const parts = [];
+  for (const [k, label] of [['added', 'nuove'], ['reopened', 'riaperte'], ['ended', 'finite'], ['dateChanged', 'con data aggiornata']]) {
+    const l = both(k);
+    if (l.length) parts.push(`<b>${l.length} ${label}</b>: ${l.map(esc).join(', ')}`);
+  }
+  const wait = [...(b.errors || [])];
+  if (all.intesa.error) wait.unshift(`Intesa Sanpaolo: ${all.intesa.error}`);
+  if (all.altre.error) wait.push(all.altre.error);
+  let h = `<b>✓ Aggiornamento finito alle ${new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}.</b> ` + (parts.length ? parts.join(' · ') : `Nessuna novità: ${(a.total || 0) + (b.total || 0)} offerte aperte tra tutte le aziende, come all'ultimo controllo.`);
+  // Le aziende ferme per lo stesso motivo stanno su una riga sola
+  const why = new Map();
+  for (const w of wait) { const i = w.indexOf(': '); const name = i < 0 ? '' : w.slice(0, i), msg = i < 0 ? w : w.slice(i + 2); why.set(msg, [...(why.get(msg) || []), name].filter(Boolean)); }
+  for (const [msg, names] of why) h += `<div style="margin-top:4px"><b>${names.length ? esc(names.join(', ')) : 'Non aggiornate'}</b>: ${esc(msg)}</div>`;
+  const v = all.valutazione;
+  if (v && v.evaluated.length) h += `<div style="margin-top:4px"><b>${v.evaluated.length} ${v.evaluated.length === 1 ? 'offerta letta e valutata' : 'offerte lette e valutate'}</b>: ${v.evaluated.map(esc).join(', ')}</div>`;
+  if (v && v.failed.length) h += `<div style="margin-top:4px"><b>${v.failed.length} ${v.failed.length === 1 ? 'offerta non ancora valutata' : 'offerte non ancora valutate'}</b> (${esc(v.error || 'errore')}): ${v.failed.map(esc).join(', ')}. Restano senza percentuale; si riprova al prossimo aggiornamento.</div>`;
+  return `<div class="banner">${h}</div>`;
+}
+
+function setBusy(b, text) {
+  busy = b;
+  $('#syncbtn').disabled = b;
+  $('#syncbtn').textContent = b ? (text || 'Aggiornamento…') : 'Aggiorna offerte';
+}
+
+function paintStatus() {
+  const el = $('#syncstate');
+  if (!status) return;
+  el.className = 'st' + (status.syncing ? ' run' : '');
+  if (status.syncing) { el.textContent = '⟳ ' + syncLabel(status); return; }
+  const a = status.intesa.lastSync, b = status.altre.lastSync;
+  el.textContent = !a || !b ? 'Mai aggiornato' : `✓ Aggiornato ${fmtDateTime(a < b ? a : b)}`;
+  // il telefono riceve i dati tramite GitHub: se l'ultimo invio non è riuscito lo si dice
+  if (status.cloud && status.cloud.enabled && status.cloud.error) { el.textContent += ' · telefono non allineato'; el.title = 'Invio a GitHub non riuscito: ' + status.cloud.error + '. Si riprova da solo.'; } else el.title = '';
+}
+
+async function reload() {
+  if (SHELL) { showData((await fetchData()).data); return; }
+  state = await api('/api/all');
+  render();
+}
+
+// L'app si aggiorna da sola solo all'avvio; poi solo dal pulsante. Qui si segue un aggiornamento già in corso
+// (quello dell'avvio, o un ricontrollo dei portali rimasti indietro) e a controllo finito si ricaricano i dati.
+async function follow() {
+  const before = status && status.last ? status.last.at : null;
+  $('#banner').innerHTML = ''; // l'esito del controllo precedente non vale più
+  setBusy(true, syncLabel(status));
+  try {
+    while (true) {
+      await new Promise((r) => setTimeout(r, 1200));
+      status = await api('/api/status');
+      paintStatus();
+      if (!status.syncing) break;
+      setBusy(true, syncLabel(status));
+    }
+  } finally {
+    setBusy(false);
+  }
+  await reload();
+  // controllo partito da solo (avvio dell'app): a fine controllo si dice che è finito e con quali novità
+  if (status.last && status.last.at !== before) $('#banner').innerHTML = syncBanner(status.last.all);
+}
+
+async function load() {
+  if (SHELL) {
+    $('#quitbtn').textContent = 'Esci da questo dispositivo'; $('#quitbtn').title = 'Dimentica l\'accesso su questo dispositivo: per rientrare servirà il codice.';
+    if (!LOCAL && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    if (!token()) return lockScreen('');
+    try { await reload(); } catch (e) { if (e.auth) return lockScreen(e.message); throw e; }
+    lastPoll = Date.now();
+    sendPending();
+    setInterval(poll, 10e3);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { lastPoll = 0; poll(); } else sendPending(); });
+    return;
+  }
+  api('/api/sito').then(paintSite).catch(() => {});
+  await reload();
+  status = await api('/api/status');
+  paintStatus();
+  if (status.syncing) await follow();
+}
+
+// ---------- sul PC: imposta il codice del sito ----------
+function paintSite(s) {
+  if (!s.enabled) return;
+  $('#sitebox').innerHTML = s.configured
+    ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Sito e telefono ↗</a> · <button class="linkbtn" id="sitebtn">cambia codice</button>`
+    : '<button class="linkbtn" id="sitebtn">Attiva sito e telefono</button>';
+  $('#sitebtn').onclick = () => { siteMsg(''); $('#sitedlg').showModal(); };
+}
+// Messaggio del riquadro "Sito e telefono": gli errori si devono vedere bene
+function siteMsg(text, kind) {
+  const m = $('#sitemsg');
+  m.textContent = text;
+  m.style.cssText = 'min-height:1.4em;margin:10px 0;' + (kind === 'err' ? 'color:#b3261e;font-weight:600;background:#fdecea;border:1px solid #f3b8b3;border-radius:8px;padding:8px 10px' : 'font-size:.9em;opacity:.8');
+}
+async function saveSite(e) {
+  e.preventDefault();
+  const code = $('#sitecode').value, again = $('#sitecode2').value;
+  if (code !== again) { siteMsg('I due codici non coincidono: riscrivili uguali.', 'err'); $('#sitecode2').focus(); return; }
+  $('#sitesave').disabled = true; siteMsg('Controllo il token e pubblico la pagina…');
+  try {
+    const r = await api('/api/sito', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: $('#sitetoken').value, code }) });
+    $('#sitetoken').value = ''; $('#sitecode').value = ''; $('#sitecode2').value = '';
+    siteMsg(''); $('#sitemsg').innerHTML = `Fatto. Il sito è <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.url)}</a>: si entra con il codice appena scelto (la prima pubblicazione può richiedere un paio di minuti).`;
+    paintSite({ enabled: true, configured: true, url: r.url });
+  } catch (err) { siteMsg(/failed to fetch|networkerror|load failed/i.test(err.message) ? 'L\'app sul PC non risponde: riaprila dal collegamento "Offerte lavoro" e riprova.' : err.message, 'err'); }
+  $('#sitesave').disabled = false;
+}
+
+// Dal telefono "Aggiorna offerte" chiede a GitHub di rileggere subito i portali: ci vogliono alcuni minuti,
+// i dati nuovi compaiono da soli quando sono pronti.
+async function shellSync() {
+  setBusy(true, 'Richiesta in corso…');
+  try {
+    await dispatch({ modifiche: JSON.stringify(patchList()), solo_modifiche: 'false' });
+    fastUntil = Date.now() + 8 * 60e3;
+    // fotografia di com'erano le offerte alla richiesta: a controllo finito si dice cosa è cambiato
+    syncReq = { at: Date.now(), last: { ...(state.lastSync || {}) }, jobs: Object.fromEntries(state.jobs.map((j) => [j.source + '|' + j.id, (isOpen(j) ? 'o' : 'e') + (j.fit.pending ? 'p' : '')])) };
+    saveReq();
+    paintReq();
+  } catch (e) {
+    if (e.auth) lockScreen(e.message);
+    else $('#banner').innerHTML = '<div class="banner err">Aggiornamento non riuscito: serve Internet.</div>';
+  } finally { setBusy(false); }
+}
+
+async function doSync() {
+  if (SHELL) return shellSync();
+  setBusy(true);
+  $('#banner').innerHTML = '';
+  let running = true; // una risposta sullo stato arrivata a controllo finito non deve ribloccare il pulsante
+  const timer = setInterval(async () => {
+    try { const s = await api('/api/status'); if (running) { status = s; paintStatus(); setBusy(true, syncLabel(s)); } } catch {}
+  }, 1000);
+  try {
+    const r = await api('/api/sync', { method: 'POST' });
+    state = r;
+    $('#banner').innerHTML = syncBanner(r.all);
+  } catch (e) {
+    $('#banner').innerHTML = `<div class="banner err">Aggiornamento non riuscito: ${esc(e.message)}. I dati mostrati sono quelli dell'ultimo controllo.</div>`;
+  } finally {
+    running = false;
+    clearInterval(timer);
+    setBusy(false);
+    try { status = await api('/api/status'); paintStatus(); } catch {}
+    render();
+  }
+}
+
+// Ogni 30 secondi: dice al server che la pagina è aperta (altrimenti l'app si chiude da sola) e aggiorna lo stato.
+// Se da GitHub è arrivato qualcosa (offerte aggiornate dall'automatico, modifiche fatte sul telefono) ricarica i dati.
+let lastRev = null;
+// Collegamento sempre aperto: così l'app sul PC non si chiude quando il browser addormenta la scheda in secondo piano
+if (!SHELL && window.EventSource) new EventSource('/api/vivo');
+if (!SHELL) setInterval(async () => {
+  if (busy) return;
+  try {
+    status = await api('/api/status');
+    paintStatus();
+    if (lastRev !== null && status.rev !== lastRev && !openId) await reload();
+    lastRev = status.rev;
+    if (status.syncing) await follow();
+  } catch { $('#syncstate').textContent = 'App non raggiungibile: riavviala.'; }
+}, 30e3);
+// Tasto "indietro" del telefono: chiude la scheda aperta (l'app Android lo chiede qui)
+window.__back = () => {
+  if ($('#side').classList.contains('open')) { menu(false); return true; }
+  if (openId) { closeDetail(); return true; }
+  return false;
+};
+
+// ---------- elenco ----------
+const stateRank = (j) => j.status === 'ended' ? 2 : j.isNew ? 0 : 1;
+const sorters = {
+  default: (a, b) => stateRank(a) - stateRank(b) || b.fit.score - a.fit.score || (b.datePosted || '').localeCompare(a.datePosted || ''),
+  state: (a, b) => stateRank(a) - stateRank(b),
+  title: (a, b) => a.title.localeCompare(b.title, 'it'),
+  date: (a, b) => (b.datePosted || '').localeCompare(a.datePosted || ''),
+  score: (a, b) => b.fit.score - a.fit.score,
+  applied: (a, b) => Number(b.applied) - Number(a.applied),
+};
+
+const DEFAULTS = { q: '', fcompany: '', fstate: 'open', ffit: '0', fapp: 'all' };
+const filters = () => Object.fromEntries(Object.keys(DEFAULTS).map((k) => [k, $('#' + k).value]));
+function setFilters(f) { for (const [k, v] of Object.entries({ ...DEFAULTS, ...f })) $('#' + k).value = v; render(); }
+
+function filtered() {
+  const f = filters(), q = f.q.trim().toLowerCase(), ff = Number(f.ffit);
+  return tabJobs().filter((j) => {
+    if (tab === ALL && f.fcompany && j.source !== f.fcompany) return false;
+    if (f.fstate === 'open' && !isOpen(j)) return false;
+    if (f.fstate === 'new' && !j.isNew) return false;
+    if (f.fstate === 'ended' && isOpen(j)) return false;
+    if (j.fit.score < ff) return false;
+    if (f.fapp === 'yes' && !j.applied) return false;
+    if (f.fapp === 'no' && j.applied) return false;
+    if (q && !`${j.title} ${j.sourceName} ${j.company} ${j.area} ${j.location} ${j.fit.note} ${j.notes}`.toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a, b) => sorters[sort.k](a, b) * sort.dir || sorters.default(a, b));
+}
+
+function badges(j) {
+  let h = j.status === 'ended' ? `<span class="badge b-ended">FINITA</span>`
+    : j.isNew ? `<span class="badge b-new">NUOVA</span>` : `<span class="badge b-active">Aperta</span>`;
+  if (j.status === 'ended' && j.endedAt) h += `<div class="meta">dal ${fmtDate(j.endedAt)}</div>`;
+  return h;
+}
+
+function dateCell(j) {
+  let h = fmtDate(j.datePosted);
+  if (j.closesAt && isOpen(j)) h += `<br><span class="badge ${new Date(j.closesAt) - Date.now() < WEEK ? 'b-new' : 'b-date'}" style="margin-top:3px" title="Data di chiusura indicata dal portale">scade ${fmtDate(j.closesAt)}</span>`;
+  if (j.dateChangedAt && Date.now() - new Date(j.dateChangedAt) < WEEK) h += `<br><span class="badge b-date" title="Data cambiata sul sito">era ${fmtDate(j.prevDatePosted)}</span>`;
+  return h;
+}
+
+function renderNav() {
+  const open = state.jobs.filter(isOpen);
+  const item = (key, label, jobs, count) => {
+    const nw = jobs ? jobs.filter((j) => j.isNew).length : 0;
+    const good = jobs ? jobs.filter((j) => j.fit.score >= 60).length : 0;
+    return `<a href="#${key}" class="${key === tab ? 'on' : ''}${jobs && !jobs.length ? ' zero' : ''}">
+      <span class="name">${esc(label)}</span>${nw ? `<span class="pill new">${nw} nuov${nw === 1 ? 'a' : 'e'}</span>` : ''}${good ? `<span class="pill good" title="Offerte convenienti (≥ 60%)">${good}</span>` : ''}
+      <span class="n" title="Offerte aperte">${jobs ? jobs.length : count}</span></a>`;
+  };
+  $('#nav').innerHTML = item(ALL, 'Tutte le aziende', open)
+    + '<div class="group">Aziende</div>'
+    + state.companies.map((c) => item(c.key, c.name, open.filter((j) => j.source === c.key))).join('')
+    + '<div class="group">Altro</div>'
+    + item(SITES, 'Altri siti', null, state.links.length);
+}
+
+function renderStats(jobs) {
+  const open = jobs.filter(isOpen), f = filters();
+  const is = (want) => Object.entries({ ...DEFAULTS, fcompany: f.fcompany, ...want }).every(([k, v]) => f[k] === v);
+  const cards = [
+    [open.length, 'aperte', '', {}],
+    [jobs.filter((j) => j.isNew).length, 'nuove', 'new', { fstate: 'new' }],
+    [open.filter((j) => j.fit.score >= 60).length, 'convenienti', 'good', { ffit: '60' }],
+    [open.filter((j) => j.fit.score >= 40).length, 'almeno da valutare', 'mid', { ffit: '40' }],
+    [jobs.filter((j) => j.applied).length, 'candidature', '', { fstate: 'all', fapp: 'yes' }],
+    [jobs.filter((j) => !isOpen(j)).length, 'finite', '', { fstate: 'ended' }],
+  ];
+  $('#stats').innerHTML = cards.map(([n, label, cls, want], i) =>
+    `<button class="stat ${n ? cls : ''}${is(want) ? ' on' : ''}" data-card="${i}" title="Mostra solo queste"><b>${n}</b><span>${label}</span></button>`).join('');
+  $('#stats').querySelectorAll('[data-card]').forEach((b) => b.onclick = () => setFilters({ fcompany: f.fcompany, ...cards[b.dataset.card][3] }));
+}
+
+function render() {
+  if (tab !== ALL && tab !== SITES && !company()) tab = ALL;
+  renderNav();
+  const c = company(), sites = tab === SITES;
+  for (const sel of ['#stats', '#filters', '#tablewrap']) $(sel).hidden = sites;
+  $('#sites').hidden = !sites;
+  if (sites) {
+    $('#h1').textContent = 'Altri siti';
+    $('#syncinfo').textContent = 'Aziende senza un elenco di annunci leggibile (solo LinkedIn o email) o con il sito non raggiungibile all\'ultima verifica.';
+    $('#sites').innerHTML = state.links.map((l) => `<a class="site" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(l.name)} ↗</b><div class="meta">${esc(l.note)}</div></a>`).join('');
+    return;
+  }
+  $('#h1').textContent = c ? `${c.name} · Torino` : 'Tutte le aziende · Torino';
+  const ls = state.lastSync || {};
+  const last = ls.intesa && ls.altre ? (ls.intesa < ls.altre ? ls.intesa : ls.altre) : null;
+  $('#syncinfo').innerHTML = (last ? `Ultimo aggiornamento: ${fmtDateTime(last)}` : 'Prima importazione in corso…')
+    + (c ? ` · <a href="${esc(c.portal)}" target="_blank" rel="noopener noreferrer">portale ${esc(c.name)} ↗</a>` : ` · ${state.companies.length} aziende`);
+
+  // Il filtro per azienda esiste solo nella scheda che le raccoglie tutte
+  const fc = $('#fcompany'), cur = fc.value;
+  fc.hidden = tab !== ALL;
+  fc.innerHTML = '<option value="">Tutte le aziende</option>' + state.companies.map((x) => `<option value="${esc(x.key)}">${esc(x.name)}</option>`).join('');
+  fc.value = tab === ALL ? cur : '';
+
+  const f = filters();
+  const scope = tab === ALL && f.fcompany ? state.jobs.filter((j) => j.source === f.fcompany) : tabJobs();
+  renderStats(scope);
+  $('#resetbtn').hidden = Object.entries(DEFAULTS).every(([k, v]) => f[k] === v);
+
+  const list = filtered();
+  $('#count').textContent = `${list.length} offert${list.length === 1 ? 'a' : 'e'}`;
+  $('#empty').hidden = list.length > 0;
+  document.querySelectorAll('th[data-k]').forEach((th) => th.classList.toggle('sorted', th.dataset.k === sort.k));
+  $('#rows').innerHTML = list.map((j) => `
+    <tr data-id="${esc(j.id)}" class="${j.status === 'ended' ? 'ended' : j.isNew ? 'isnew' : ''}">
+      <td>${badges(j)}</td>
+      <td><div class="title">${esc(j.title)}</div><div class="meta">${tab === ALL ? `<span class="chip">${esc(j.sourceName)}</span>` : ''}${esc([j.company, j.area, j.location].filter(Boolean).join(' · '))}</div></td>
+      <td style="white-space:nowrap">${dateCell(j)}</td>
+      <td class="fit ${j.fit.pending ? '' : vclass(j.fit.score)}">${j.fit.na ? '<span class="meta">—</span>' : j.fit.pending ? `<span class="meta">${j.status === 'ended' ? 'Non valutata' : 'In valutazione…'}</span>` : `
+        <div class="top"><span>${esc(j.fit.verdict)}</span><span>${j.fit.score}%</span></div>
+        <div class="bar"><i style="width:${j.fit.score}%"></i></div>`}
+      </td>
+      <td class="note">${esc(j.fit.note)}${j.notes ? `<div style="margin-top:4px;color:var(--text)">✎ ${esc(j.notes.slice(0, 90))}${j.notes.length > 90 ? '…' : ''}</div>` : ''}</td>
+      <td class="applied"><label><input type="checkbox" data-apply="${esc(j.id)}" ${j.applied ? 'checked' : ''}> ${j.applied ? (j.appliedDate ? fmtDate(j.appliedDate) : 'Sì') : 'No'}</label>${j.applied && j.appStatus ? `<div class="meta" style="white-space:normal;max-width:170px">${esc(j.appStatus)}</div>` : ''}</td>
+    </tr>`).join('');
+  if (openId) renderDetail();
+}
+
+// ---------- scheda dell'offerta ----------
+async function patch(id, body) {
+  const j = state.jobs.find((x) => x.id === id);
+  if (SHELL) { applyPatch(j, body); queuePatch(j.source, id, body); return; }
+  await api(`/api/${j.source === 'intesa' ? 'jobs' : 'altre/jobs'}/${encodeURIComponent(id)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  applyPatch(j, body);
+}
+
+function renderDetail() {
+  const j = state.jobs.find((x) => x.id === openId);
+  if (!j) return closeDetail();
+  const f = j.fit;
+  const list = (arr, emptyText) => arr && arr.length ? `<ul>${arr.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : `<div class="meta">${emptyText}</div>`;
+  $('#detail').innerHTML = `
+    <button class="close" id="closebtn" aria-label="Chiudi">✕</button>
+    ${badges(j)} <span class="chip" style="margin-left:6px">${esc(j.sourceName)}</span>
+    <h2>${esc(j.title)}</h2>
+    <div class="meta">${esc(j.company || j.sourceName)}</div>
+    <dl class="facts">
+      <dt>Data annuncio</dt><dd>${fmtDate(j.datePosted)}${j.prevDatePosted ? ` <span class="meta">(prima: ${fmtDate(j.prevDatePosted)}, cambiata il ${fmtDate(j.dateChangedAt)})</span>` : ''}</dd>
+      ${j.closesAt ? `<dt>Scadenza annuncio</dt><dd>${fmtDateTime(j.closesAt)}</dd>` : ''}
+      <dt>Sede</dt><dd>${esc(j.location)}</dd>
+      <dt>Area</dt><dd>${esc(j.area || '—')}</dd>
+      <dt>Vista la prima volta</dt><dd>${fmtDate(j.firstSeen)}</dd>
+      <dt>${j.status === 'ended' ? 'Sparita dal sito' : 'Ultima verifica'}</dt><dd>${j.status === 'ended' ? fmtDate(j.endedAt) : fmtDateTime(j.lastSeen)}</dd>
+    </dl>
+    <div class="links">
+      ${isOpen(j) && (j.applyUrl || j.url) ? `<a class="go" href="${esc(j.applyUrl || j.url)}" target="_blank" rel="noopener noreferrer">Candidati ↗</a>` : ''}
+      ${j.url ? `<a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Apri sul sito ↗</a>` : ''}
+    </div>
+    <div class="card">
+      <h3>Conviene candidarsi?</h3>
+      ${f.na || f.pending ? '' : `<div class="bigfit ${vclass(f.score)}"><b>${f.score}%</b><span style="font-weight:600">${esc(f.verdict)}</span></div>
+      <div class="bar ${vclass(f.score)}"><i style="width:${f.score}%"></i></div>`}
+      <p style="margin:10px 0 0">${esc(f.note)}</p>
+      ${f.by === 'claude' ? `<p class="meta">Valutata in automatico da Claude leggendo tutto l'annuncio e il tuo profilo${f.at ? ` il ${fmtDate(f.at)}` : ''}.</p>` : ''}
+      <div class="cols" ${f.na || f.pending ? 'hidden' : ''}>
+        <div><b>A favore</b>${list(f.pros, 'Nessun punto di contatto rilevante col CV.')}</div>
+        <div><b>Contro</b>${list(f.cons, '—')}</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>La mia candidatura</h3>
+      <div class="row">
+        <label><input type="checkbox" id="d-applied" ${j.applied ? 'checked' : ''}> Mi sono candidato</label>
+        ${j.applied ? `<label>il <input type="date" id="d-date" value="${esc(j.appliedDate || '')}"></label>` : ''}
+      </div>
+      ${j.applied ? `<p style="margin:12px 0 4px"><label for="d-status">Stato della candidatura (dal portale)</label></p>
+      <input class="field" id="d-status" list="statuses" value="${esc(j.appStatus || '')}" placeholder="Es. Candidatura in valutazione">
+      <datalist id="statuses"><option>Candidatura in valutazione</option><option>Valutazione conclusa</option><option>Processo di selezione concluso</option></datalist>` : ''}
+      <p style="margin:12px 0 4px"><label for="d-notes">Note personali</label></p>
+      <textarea id="d-notes" placeholder="Es. contatti, esito, cose da ricordare…">${esc(j.notes)}</textarea>
+      <div class="meta" id="d-saved">Le note si salvano da sole.</div>
+    </div>
+    <div class="card">
+      <h3>Dettaglio dell'offerta</h3>
+      <div class="desc">${j.descriptionHtml || '<span class="meta">Dettaglio non disponibile.</span>'}</div>
+    </div>`;
+  $('#closebtn').onclick = closeDetail;
+  $('#d-applied').onchange = async (e) => { await patch(j.id, { applied: e.target.checked }); render(); };
+  if ($('#d-date')) $('#d-date').onchange = async (e) => { if (e.target.value) { await patch(j.id, { appliedDate: e.target.value }); render(); } };
+  if ($('#d-status')) $('#d-status').onchange = async (e) => { await patch(j.id, { appStatus: e.target.value }); renderRowsOnly(); };
+  let t;
+  $('#d-notes').oninput = (e) => {
+    clearTimeout(t);
+    const v = e.target.value;
+    t = setTimeout(async () => { await patch(j.id, { notes: v }); $('#d-saved').textContent = 'Salvato.'; }, 500);
+  };
+  $('#d-notes').onblur = () => renderRowsOnly();
+}
+
+function renderRowsOnly() { const id = openId; openId = null; render(); openId = id; }
+
+async function openDetail(id) {
+  openId = id;
+  const j = state.jobs.find((x) => x.id === id);
+  renderDetail();
+  $('#detail').scrollTop = 0;
+  $('#detail').classList.add('open'); $('#overlay').classList.add('open');
+  $('#detail').setAttribute('aria-hidden', 'false');
+  if (j.isNew) { await patch(id, { seen: true }); renderRowsOnly(); }
+}
+function closeDetail() {
+  openId = null;
+  $('#detail').classList.remove('open'); $('#overlay').classList.remove('open');
+  $('#detail').setAttribute('aria-hidden', 'true');
+  render();
+}
+
+$('#rows').addEventListener('click', async (e) => {
+  const cb = e.target.closest('[data-apply]');
+  if (cb) { await patch(cb.dataset.apply, { applied: cb.checked }); render(); return; }
+  if (e.target.closest('label')) return;
+  const tr = e.target.closest('tr[data-id]');
+  if (tr) openDetail(tr.dataset.id);
+});
+document.querySelectorAll('th[data-k]').forEach((th) => th.onclick = () => {
+  sort = sort.k === th.dataset.k ? { k: sort.k, dir: -sort.dir } : { k: th.dataset.k, dir: 1 };
+  render();
+});
+Object.keys(DEFAULTS).forEach((k) => $('#' + k).addEventListener('input', render));
+$('#resetbtn').onclick = () => setFilters({});
+$('#overlay').onclick = closeDetail;
+const menu = (open) => { $('#side').classList.toggle('open', open); $('#navoverlay').classList.toggle('open', open); };
+$('#menubtn').onclick = () => menu(!$('#side').classList.contains('open'));
+$('#navoverlay').onclick = () => menu(false);
+$('#nav').addEventListener('click', (e) => { if (e.target.closest('a')) menu(false); });
+new MutationObserver(() => { $('#toptitle').textContent = $('#h1').textContent; }).observe($('#h1'), { childList: true, characterData: true, subtree: true });
+new MutationObserver(() => { $('#topstate').textContent = $('#syncstate').textContent; }).observe($('#syncstate'), { childList: true, characterData: true, subtree: true });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openId) closeDetail(); });
+$('#syncbtn').onclick = doSync;
+$('#lockform').onsubmit = async (e) => {
+  e.preventDefault();
+  $('#lockbtn').disabled = true; $('#lockmsg').textContent = '';
+  try { await unlock($('#lockcode').value, $('#lockremember').checked); $('#lockcode').value = ''; $('#lock').hidden = true; await load(); }
+  catch (err) { $('#lockmsg').textContent = /^(Codice|Il codice)/.test(err.message) ? err.message : 'Non riesco a controllare il codice: serve Internet.'; }
+  $('#lockbtn').disabled = false;
+};
+$('#siteform').onsubmit = saveSite;
+$('#siteclose').onclick = () => $('#sitedlg').close();
+$('#siteshow').onchange = e => { for (const id of ['#sitecode', '#sitecode2']) $(id).type = e.target.checked ? 'text' : 'password'; };
+$('#quitbtn').onclick = async () => {
+  if (SHELL) return forget();
+  try { await api('/api/quit', { method: 'POST' }); } catch {}
+  document.body.innerHTML = '<div class="empty" style="padding-top:120px">App chiusa. Puoi chiudere questa pagina; per riaprirla usa il collegamento «Offerte lavoro».</div>';
+};
+// Cambiare scheda non ricarica né aggiorna nulla: cambia solo cosa si vede
+window.addEventListener('hashchange', () => {
+  tab = location.hash.slice(1) || ALL;
+  openId = null; $('#detail').classList.remove('open'); $('#overlay').classList.remove('open');
+  $('#fcompany').value = '';
+  window.scrollTo(0, 0);
+  render();
+});
+load().catch((e) => { $('#banner').innerHTML = `<div class="banner err">${esc(e.message)}</div>`; });
+</script>
+</body>
+</html>
